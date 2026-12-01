@@ -1,14 +1,10 @@
 // console.log("Hellon I am Harman")
 
-
 // const user=require("./osArch");
 // console.log(user.name)
 // console.log(user.phone)
 // const user2=require("./osArch")
 // console.log(user2.name)
-
-
-
 
 // const express=require("express");
 // const app=express();
@@ -19,7 +15,6 @@
 // })
 
 // app.use("/user",userRoutes)
-
 
 // app.get("/login",(req,res)=>{
 //     res.send("login Page")

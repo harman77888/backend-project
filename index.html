@@ -1,20 +1,37 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register Page</title>
+    <title>User Registration</title>
 </head>
 <body>
 
-    <h1>Form Page </h1>
+    <h2>User Registration Form</h2>
 
-    <form action="/login" method="post">
-        <input type="text" placeholder="First Name" id="f_name">
-        <input type="text" placeholder="Last Name" id="l_name">
-        <input type="text" placeholder="Email" id="email">
-        <input type="password" placeholder="Password" id="pass">
-        <button type="submit">Submit</button>
+    <form action="/register" method="POST">
+
+        <label for="fullname">Full Name:</label>
+        <input type="text" id="fullname" name="fullname" required>
+        <br><br>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <br><br>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br><br>
+
+        <label for="confirmPassword">Confirm Password:</label>
+        <input type="password" id="confirmPassword"
+               name="confirmPassword" required>
+        <br><br>
+
+        <button type="submit">Register</button>
+
     </form>
+
 </body>
 </html>
