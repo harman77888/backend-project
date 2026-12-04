@@ -291,67 +291,74 @@
 
 //Q5
 
-const express=require("express")
-const jwt=require("jsonwebtoken")
-const path=require("path")
-const app=express()
-app.use(express.json())
-app.use(express.urlencoded({extended:true}))
+// const express=require("express")
+// const jwt=require("jsonwebtoken")
+// const path=require("path")
+// const app=express()
+// app.use(express.json())
+// app.use(express.urlencoded({extended:true}))
 
 
-app.use(express.static("public"))
- const secret="secretKey"
+// app.use(express.static("public"))
+//  const secret="secretKey"
 
- function authToken(req,res,next){
-    const token=req.token
+//  function authToken(req,res,next){
+//     const token=req.token
 
-    if(!token){
-        return res.send("Acess Denied. Please Login")
-    }
-    try{
-        const decoded =jwt.verify(token,secret)
-        req.user=decoded;
-        next()
-    }catch(error){
-        return res.send("Invalid or Expired Token")
-    }
+//     if(!token){
+//         return res.send("Acess Denied. Please Login")
+//     }
+//     try{
+//         const decoded =jwt.verify(token,secret)
+//         req.user=decoded;
+//         next()
+//     }catch(error){
+//         return res.send("Invalid or Expired Token")
+//     }
 
- }
+//  }
 
-//  Login Api
+// //  Login Api
 
-app.post("/login",(req,res)=>{
-    const {username,password}=req.body
-    if(username==="admin" && password==="1234"){
-        const token=jwt.sign(
-            {
-                username:username
-            },secret,{expiresIn:"1h"}
-        )
-        localStorage.setItem(token)
-        return res.send(token,"Login SucessFully")
-    }
-    res.send("Invalid Username or Password")
-})
+// app.post("/login",(req,res)=>{
+//     const {username,password}=req.body
+//     if(username==="admin" && password==="1234"){
+//         const token=jwt.sign(
+//             {
+//                 username:username
+//             },secret,{expiresIn:"1h"}
+//         )
+//         localStorage.setItem(token)
+//         return res.send(token,"Login SucessFully")
+//     }
+//     res.send("Invalid Username or Password")
+// })
 
-app.get("/dashboard",authToken,(req,res)=>{
-    res.sendFile(
-        path.join(__dirname,"protected","dashboard.html")
-    )
-})
+// app.get("/dashboard",authToken,(req,res)=>{
+//     res.sendFile(
+//         path.join(__dirname,"protected","dashboard.html")
+//     )
+// })
 
-app.get("/profile",authToken,(req,res)=>{
-    res.sendFile(
-        path.join(__dirname,"protected","profile.html")
-    )
-})
+// app.get("/profile",authToken,(req,res)=>{
+//     res.sendFile(
+//         path.join(__dirname,"protected","profile.html")
+//     )
+// })
 
-app.get("/logout",authToken,(req,res)=>{
-    res.clearCookie("token")
-    res.send("Logged Out Successfully")
-})
+// app.get("/logout",authToken,(req,res)=>{
+//     res.clearCookie("token")
+//     res.send("Logged Out Successfully")
+// })
  
-app.listen(9000,()=>{
-    console.log("Running At port 9000")
-})
+// app.listen(9000,()=>{
+//     console.log("Running At port 9000")
+// })
+
+
+
+
+//Q6
+
+
 
